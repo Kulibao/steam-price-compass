@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Price Compass",
+  "version": "1.0.0",
+  "description": "在 Steam 商店页面显示国区历史最低价、当前最低价，并自动检测 Steam 地区，显示该地区当前价格、折合人民币及与国区售价的对比颜色。",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://store.steampowered.com/app/*",
+        "https://store.steampowered.com/bundle/*",
+        "https://store.steampowered.com/sub/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://store.steampowered.com/*",
+    "https://api.augmentedsteam.com/*",
+    "https://api.frankfurter.dev/*",
+    "https://api.exchangerate-api.com/*",
+    "https://open.er-api.com/*",
+    "https://cdn.jsdelivr.net/*"
+  ]
+}
